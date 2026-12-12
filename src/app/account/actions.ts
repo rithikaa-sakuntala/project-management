@@ -11,5 +11,5 @@ export async function removePasskeyAction(formData: FormData): Promise<void> {
   const credentialId = field(formData, "credentialId");
   if (!credentialId) return;
   removePasskey(user.id, credentialId);
-  revalidatePath("/account");
+  revalidatePath();
 }
