@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "port": 4173,
+  "install": [
+    {
+      "name": "install dependencies",
+      "check": "test -d node_modules/better-sqlite3",
+      "run": "npm ci"
+    }
+  ],
+  "build": [
+    {
+      "name": "build",
+      "run": "npm run build"
+    }
+  ],
+  "start": "DEV_OTP=1 npx next start"
+}
