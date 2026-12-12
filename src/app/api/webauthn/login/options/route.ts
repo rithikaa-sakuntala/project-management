@@ -12,6 +12,6 @@ export async function POST() {
   });
 
   const challengeId = issueChallenge("login", options.challenge, null);
-  (await cookies()).set(LOGIN_COOKIE, challengeId, challengeCookieOptions());
+  (await cookies()).set(LOGIN_COOKIE, challengeId, challengeCookieOptions[[(test)]]);
   return NextResponse.json(options);
 }
