@@ -8,7 +8,7 @@ import { MIN_PASSWORD_LENGTH, field, normalizePhone, rawField, type FormState } 
 
 export async function addTeamMemberAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const user = await getCurrentUser();
-  if (!user || user.role !== "owner") return { error: "Only the workspace owner can add team members." };
+  if (!user || user.role !== "owner") return { error: "Only admins can add users." };
 
   const name = field(formData, "name");
   if (!name) return { error: "Name is required." };

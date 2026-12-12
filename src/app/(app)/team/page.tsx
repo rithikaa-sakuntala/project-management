@@ -22,7 +22,7 @@ export default async function TeamPage() {
             <tr key={member.id}>
               <td>{member.name}</td>
               <td>{member.phone}</td>
-              <td>{member.role === "owner" ? "Owner" : "Member"}</td>
+              <td>{member.role === "owner" ? "Admin" : "User"}</td>
             </tr>
           ))}
         </tbody>
@@ -30,9 +30,9 @@ export default async function TeamPage() {
 
       {user.role === "owner" ? (
         <section className="card narrow">
-          <h2>Add a team member</h2>
-          <p className="muted">They sign in with their mobile number and a code. A password is optional.</p>
-          <ActionForm action={addTeamMemberAction} submitLabel="Add member">
+          <h2>Add a user</h2>
+          <p className="muted">Users can manage clients and projects. Admins can also add users. They sign in with their mobile number and a code. A password is optional.</p>
+          <ActionForm action={addTeamMemberAction} submitLabel="Add user">
             <label>
               Name
               <input name="name" required maxLength={120} />
@@ -48,7 +48,7 @@ export default async function TeamPage() {
           </ActionForm>
         </section>
       ) : (
-        <p className="muted">Only the workspace owner can add team members.</p>
+        <p className="muted">Only admins can add users.</p>
       )}
     </>
   );
