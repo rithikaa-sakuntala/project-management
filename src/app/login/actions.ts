@@ -31,5 +31,5 @@ export async function requestLoginCodeAction(_prev: FormState, formData: FormDat
 
 export async function logoutAction(): Promise<void> {
   await endSession();
-  redirect();
+  redirect("/login");
 }
